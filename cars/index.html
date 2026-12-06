@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars Website</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="Less/style.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#home">
+          <img src="assets/images/logo-black.png" alt="DriveX" class="navbar__logo">
+        </a>
+        <!-- Mobile Menu Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navigation Menu -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#home"> Home </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#cars"> Cars </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#rental"> Rental </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#services"> Services </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about"> About </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact"> Contact </a>
+            </li>
+          </ul>
+          <!-- Navbar Button -->
+          <div class="navbar__actions">
+            <a href="#contact" class="btn btn-primary"> Book a Car </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- ================================
+     Hero Slider
+================================= -->
+    <section class="hero" id="home">
+      <div id="heroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <!-- Slides -->
+        <div class="carousel-inner">
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="hero__slide">
+              <img src="assets/images/slide9.jpg" class="hero__image" alt="Luxury car rental">
+              <div class="hero__overlay"></div>
+              <div class="container hero__container">
+                <div class="hero__content">
+                  <span class="hero__subtitle"> PREMIUM CAR RENTAL </span>
+                  <h1 class="hero__title"> Drive Your <span>Dream Car</span>
+                  </h1>
+                  <p class="hero__description"> Experience luxury, comfort and freedom with our premium rental cars. </p>
+                  <div class="hero__actions">
+                    <a href="#cars" class="hero__button hero__button--primary"> Rent Now </a>
+                    <a href="#cars" class="hero__button hero__button--outline"> Explore Cars </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="hero__slide">
+              <img src="assets/images/slide10.jpg" class="hero__image" alt="Premium SUV rental">
+              <div class="hero__overlay"></div>
+              <div class="container hero__container">
+                <div class="hero__content">
+                  <span class="hero__subtitle"> TRAVEL IN STYLE </span>
+                  <h1 class="hero__title"> Your Journey, <span>Your Rules</span>
+                  </h1>
+                  <p class="hero__description"> Choose from our collection of premium SUVs and luxury vehicles. </p>
+                  <div class="hero__actions">
+                    <a href="#cars" class="hero__button hero__button--primary"> Find Your Car </a>
+                    <a href="#about" class="hero__button hero__button--outline"> Learn More </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="hero__slide">
+              <img src="assets/images/slide9.jpg" class="hero__image" alt="Sports car rental">
+              <div class="hero__overlay"></div>
+              <div class="container hero__container">
+                <div class="hero__content">
+                  <span class="hero__subtitle"> PREMIUM EXPERIENCE </span>
+                  <h1 class="hero__title"> Start Your <span>Adventure Today</span>
+                  </h1>
+                  <p class="hero__description"> From city drives to weekend getaways, we've got the perfect car for you. </p>
+                  <div class="hero__actions">
+                    <a href="#cars" class="hero__button hero__button--primary"> Book Your Car </a>
+                    <a href="#contact" class="hero__button hero__button--outline"> Contact Us </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Previous -->
+        <button class="carousel-control-prev hero__control" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden"> Previous </span>
+        </button>
+        <!-- Next -->
+        <button class="carousel-control-next hero__control" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden"> Next </span>
+        </button>
+      </div>
+    </section>
+    <!-- =========================================
+     Vehicle Search
+========================================= -->
+    <section class="vehicle-search" id="rental">
+      <div class="container">
+        <div class="vehicle-search__box">
+          <!-- Header -->
+          <div class="vehicle-search__header">
+            <h2 class="vehicle-search__title"> Find Your Perfect Car </h2>
+            <p class="vehicle-search__subtitle"> Choose your preferences and find the right car for your journey. </p>
+          </div>
+          <!-- Form -->
+          <form class="vehicle-search__form">
+            <div class="row g-4">
+              <!-- Make -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="carMake" class="vehicle-search__label"> Select Make </label>
+                  <select id="carMake" class="form-select vehicle-search__select">
+                    <option selected> Select Make </option>
+                    <option> BMW </option>
+                    <option> Audi </option>
+                    <option> Mercedes-Benz </option>
+                    <option> Porsche </option>
+                  </select>
+                </div>
+              </div>
+              <!-- Model -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="carModel" class="vehicle-search__label"> Select Model </label>
+                  <select id="carModel" class="form-select vehicle-search__select">
+                    <option selected> Select Model </option>
+                    <option> BMW M4 </option>
+                    <option> Audi A6 </option>
+                    <option> Mercedes C-Class </option>
+                    <option> Porsche 911 </option>
+                  </select>
+                </div>
+              </div>
+              <!-- Pickup Location -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="pickupLocation" class="vehicle-search__label"> Pickup Location </label>
+                  <select id="pickupLocation" class="form-select vehicle-search__select">
+                    <option selected> Select Location </option>
+                    <option> Hyderabad </option>
+                    <option> Visakhapatnam </option>
+                    <option> Vijayawada </option>
+                  </select>
+                </div>
+              </div>
+              <!-- Car Type -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="carType" class="vehicle-search__label"> Car Type </label>
+                  <select id="carType" class="form-select vehicle-search__select">
+                    <option selected> Select Car Type </option>
+                    <option> SUV </option>
+                    <option> Sedan </option>
+                    <option> Luxury </option>
+                    <option> Sports </option>
+                  </select>
+                </div>
+              </div>
+              <!-- Pickup Date -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="pickupDate" class="vehicle-search__label"> Pickup Date </label>
+                  <input type="date" id="pickupDate" class="form-control vehicle-search__input">
+                </div>
+              </div>
+              <!-- Return Date -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="returnDate" class="vehicle-search__label"> Return Date </label>
+                  <input type="date" id="returnDate" class="form-control vehicle-search__input">
+                </div>
+              </div>
+              <!-- Price -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field">
+                  <label for="price" class="vehicle-search__label"> Price Range </label>
+                  <select id="price" class="form-select vehicle-search__select">
+                    <option selected> Select Budget </option>
+                    <option> ₹2,000 - ₹5,000 / Day </option>
+                    <option> ₹5,000 - ₹10,000 / Day </option>
+                    <option> ₹10,000 - ₹20,000 / Day </option>
+                    <option> ₹20,000+ / Day </option>
+                  </select>
+                </div>
+              </div>
+              <!-- Search Button -->
+              <div class="col-lg-3 col-md-6">
+                <div class="vehicle-search__field vehicle-search__field--button">
+                  <label class="vehicle-search__label"> &nbsp; </label>
+                  <button type="submit" class="vehicle-search__button"> Search Cars </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+     Car Service / About Section
+========================================= -->
+    <section class="car-service" id="about">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Content -->
+          <div class="col-lg-6">
+            <div class="car-service__content">
+              <h2 class="car-service__title"> Welcome To <span>Car Service</span>
+              </h2>
+              <h3 class="car-service__subtitle"> Everything you need to build an amazing dealership website. </h3>
+              <p class="car-service__description"> It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. </p>
+            </div>
+          </div>
+          <!-- Car Image -->
+          <div class="col-lg-6">
+            <div class="car-service__image-wrapper">
+              <img src="assets/images/car.png" alt="Premium car" class="car-service__image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+     Features Section
+========================================= -->
+    <section class="features">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Feature 1 -->
+          <div class="col-lg-3 col-md-6">
+            <article class="feature-card">
+              <div class="feature-card__icon">
+                <i class="bi bi-gear"></i>
+              </div>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title"> All Brands </h3>
+                <p class="feature-card__description"> Choose from a wide range of trusted car brands and find the perfect vehicle for your journey. </p>
+              </div>
+            </article>
+          </div>
+          <!-- Feature 2 -->
+          <div class="col-lg-3 col-md-6">
+            <article class="feature-card">
+              <div class="feature-card__icon">
+                <i class="bi bi-headset"></i>
+              </div>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title"> Free Support </h3>
+                <p class="feature-card__description"> Our support team is available to help you throughout your rental journey. </p>
+              </div>
+            </article>
+          </div>
+          <!-- Feature 3 -->
+          <div class="col-lg-3 col-md-6">
+            <article class="feature-card">
+              <div class="feature-card__icon">
+                <i class="bi bi-bar-chart"></i>
+              </div>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title"> Easy Booking </h3>
+                <p class="feature-card__description"> Book your favorite car quickly with our simple and convenient rental process. </p>
+              </div>
+            </article>
+          </div>
+          <!-- Feature 4 -->
+          <div class="col-lg-3 col-md-6">
+            <article class="feature-card">
+              <div class="feature-card__icon">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <div class="feature-card__content">
+                <h3 class="feature-card__title"> Affordable </h3>
+                <p class="feature-card__description"> Enjoy premium vehicles at competitive prices with no hidden charges. </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- =========================================
+     CAR BRANDS & BODY TYPES
+========================================= -->
+
+<section class="car-browser" id="cars">
+
+    <div class="container-fluid">
+
+        <!-- Heading -->
+        <div class="car-browser__header">
+
+            <span class="car-browser__subtitle">
+                Browse Top Car
+            </span>
+
+            <h2 class="car-browser__title">
+                Brands With Body Types
+            </h2>
+
+        </div>
+
+
+        <!-- =====================================
+             BRAND TABS
+        ====================================== -->
+
+        <div class="car-browser__brands">
+
+            <button
+                type="button"
+                class="car-browser__brand active"
+                data-brand="honda">
+
+                <span class="car-browser__brand-logo">
+                    H
+                </span>
+
+                <span>Honda</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="car-browser__brand"
+                data-brand="toyota">
+
+                <span class="car-browser__brand-logo">
+                    T
+                </span>
+
+                <span>Toyota</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="car-browser__brand"
+                data-brand="mercedes">
+
+                <span class="car-browser__brand-logo">
+                    ★
+                </span>
+
+                <span>Mercedes Benz</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="car-browser__brand"
+                data-brand="volkswagen">
+
+                <span class="car-browser__brand-logo">
+                    V
+                </span>
+
+                <span>Volkswagen</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="car-browser__brand"
+                data-brand="hyundai">
+
+                <span class="car-browser__brand-logo">
+                    H
+                </span>
+
+                <span>Hyundai</span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="car-browser__brand"
+                data-brand="ferrari">
+
+                <span class="car-browser__brand-logo">
+                    🐎
+                </span>
+
+                <span>Ferrari</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             BODY TYPES
+        ====================================== -->
+
+        <div
+            id="bodyTypeContainer"
+            class="car-browser__grid">
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- =========================================
+     CAR DEALS
+========================================= -->
+
+<section class="car-deals" id="car-deals">
+
+    <div class="container">
+
+        <!-- =================================
+             Section Header
+        ================================== -->
+
+        <div class="car-deals__header">
+
+            <span class="car-deals__subtitle">
+                Latest Submission
+            </span>
+
+            <h2 class="car-deals__title">
+                Find the Best Deals For You
+            </h2>
+
+
+            <!-- Tabs -->
+
+            <div class="car-deals__tabs">
+
+                <button
+                    type="button"
+                    class="car-deals__tab active"
+                    data-category="latest">
+
+                    Latest Car
+
+                </button>
+
+                <button
+                    type="button"
+                    class="car-deals__tab"
+                    data-category="featured">
+
+                    Featured
+
+                </button>
+
+                <button
+                    type="button"
+                    class="car-deals__tab"
+                    data-category="popular">
+
+                    Popular
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             Cars
+        ================================== -->
+
+        <div
+            id="carDealsContainer"
+            class="row g-4">
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- =========================================
+     SERVICES SECTION
+========================================= -->
+    <section class="services" id="services">
+      <!-- Background -->
+      <div class="services__background"></div>
+      <div class="container services__container">
+        <!-- Section Heading -->
+        <div class="services__header">
+          <h2 class="services__title"> A Variety Of Services <span>For Your Journey</span>
+          </h2>
+        </div>
+        <!-- Services Carousel -->
+        <div id="servicesSlider" class="carousel slide" data-bs-ride="carousel">
+          <!-- Cards -->
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="row g-4 justify-content-center">
+                <!-- Service Card -->
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Daily car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Daily Car Rental </h3>
+                      <p class="service-card__description"> Rent a premium car for your daily travel, business meetings or weekend trips. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+                <!-- Service Card -->
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Luxury car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Luxury Car Rental </h3>
+                      <p class="service-card__description"> Experience premium comfort and style with our collection of luxury vehicles. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+                <!-- Service Card -->
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Airport car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Airport Transfer </h3>
+                      <p class="service-card__description"> Travel comfortably and reach your destination on time with our airport transfer service. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Monthly car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Monthly Rental </h3>
+                      <p class="service-card__description"> Flexible monthly rental plans for long-term travel and business requirements. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Corporate car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Corporate Rental </h3>
+                      <p class="service-card__description"> Professional transportation solutions designed for businesses and companies. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                  <article class="service-card">
+                    <div class="service-card__image-wrapper">
+                      <img src="assets/images/service8.jpg" alt="Sports car rental" class="service-card__image">
+                    </div>
+                    <div class="service-card__content">
+                      <h3 class="service-card__title"> Sports Car Rental </h3>
+                      <p class="service-card__description"> Turn every journey into an unforgettable experience with our sports cars. </p>
+                      <a href="#contact" class="service-card__link"> Read More <i class="bi bi-arrow-right"></i>
+                      </a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Previous -->
+          <button class="carousel-control-prev services__control services__control--prev" type="button" data-bs-target="#servicesSlider" data-bs-slide="prev">
+            <span class="services__arrow">
+              <i class="bi bi-arrow-left"></i>
+            </span>
+            <span class="visually-hidden"> Previous </span>
+          </button>
+          <!-- Next -->
+          <button class="carousel-control-next services__control services__control--next" type="button" data-bs-target="#servicesSlider" data-bs-slide="next">
+            <span class="services__arrow">
+              <i class="bi bi-arrow-right"></i>
+            </span>
+            <span class="visually-hidden"> Next </span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+     FOOTER
+========================================= -->
+    <footer class="footer">
+      <!-- =====================================
+         Newsletter
+    ====================================== -->
+      <section class="footer-newsletter">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <!-- Newsletter Content -->
+            <div class="col-lg-5">
+              <div class="footer-newsletter__content">
+                <div class="footer-newsletter__icon">
+                  <i class="bi bi-envelope"></i>
+                </div>
+                <div>
+                  <span class="footer-newsletter__small"> Subscribe </span>
+                  <h2 class="footer-newsletter__title"> Our Newsletter </h2>
+                </div>
+              </div>
+            </div>
+            <!-- Newsletter Form -->
+            <div class="col-lg-7">
+              <form class="footer-newsletter__form">
+                <input type="email" class="footer-newsletter__input" placeholder="Enter your email address" aria-label="Email address">
+                <button type="submit" class="footer-newsletter__button"> Subscribe <i class="bi bi-arrow-right"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- =====================================
+         Main Footer
+    ====================================== -->
+      <section class="footer-main" id="contact">
+        <div class="container">
+          <div class="row g-5">
+            <!-- =================================
+                     Company
+                ================================== -->
+            <div class="col-lg-4 col-md-6">
+              <div class="footer__column footer__column--company">
+                <a href="#home" class="footer__logo"> Drive <span>X</span>
+                </a>
+                <p class="footer__description"> Experience the freedom of the road with DriveX. Rent premium cars at affordable prices and make every journey memorable. </p>
+                <!-- Social Media -->
+                <div class="footer__social">
+                  <a href="#" class="footer__social-link" aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                  </a>
+                  <a href="#" class="footer__social-link" aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                  </a>
+                  <a href="#" class="footer__social-link" aria-label="Twitter">
+                    <i class="bi bi-twitter-x"></i>
+                  </a>
+                  <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!-- =================================
+                     Quick Links
+                ================================== -->
+            <div class="col-lg-2 col-md-6">
+              <div class="footer__column">
+                <h3 class="footer__heading"> Quick Links </h3>
+                <ul class="footer__links">
+                  <li>
+                    <a href="#home"> Home </a>
+                  </li>
+                  <li>
+                    <a href="#cars"> Our Cars </a>
+                  </li>
+                  <li>
+                    <a href="#rental"> Rental </a>
+                  </li>
+                  <li>
+                    <a href="#about"> About Us </a>
+                  </li>
+                  <li>
+                    <a href="#contact"> Contact </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- =================================
+                     Services
+                ================================== -->
+            <div class="col-lg-3 col-md-6">
+              <div class="footer__column">
+                <h3 class="footer__heading"> Our Services </h3>
+                <ul class="footer__links">
+                  <li>
+                    <a href="#rental">
+                      <i class="bi bi-chevron-right"></i> Daily Car Rental </a>
+                  </li>
+                  <li>
+                    <a href="#rental">
+                      <i class="bi bi-chevron-right"></i> Monthly Rental </a>
+                  </li>
+                  <li>
+                    <a href="#contact">
+                      <i class="bi bi-chevron-right"></i> Airport Transfer </a>
+                  </li>
+                  <li>
+                    <a href="#cars">
+                      <i class="bi bi-chevron-right"></i> Luxury Cars </a>
+                  </li>
+                  <li>
+                    <a href="#contact">
+                      <i class="bi bi-chevron-right"></i> Corporate Rental </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- =================================
+                     Contact
+                ================================== -->
+            <div class="col-lg-3 col-md-6">
+              <div class="footer__column">
+                <h3 class="footer__heading"> Contact Us </h3>
+                <!-- Address -->
+                <div class="footer__contact">
+                  <div class="footer__contact-icon">
+                    <i class="bi bi-geo-alt"></i>
+                  </div>
+                  <div>
+                    <strong> Address </strong>
+                    <p> Hyderabad, Telangana, India </p>
+                  </div>
+                </div>
+                <!-- Phone -->
+                <div class="footer__contact">
+                  <div class="footer__contact-icon">
+                    <i class="bi bi-telephone"></i>
+                  </div>
+                  <div>
+                    <strong> Phone </strong>
+                    <p> +91 98765 43210 </p>
+                  </div>
+                </div>
+                <!-- Email -->
+                <div class="footer__contact">
+                  <div class="footer__contact-icon">
+                    <i class="bi bi-envelope"></i>
+                  </div>
+                  <div>
+                    <strong> Email </strong>
+                    <p> info@drivex.com </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- =====================================
+         Footer Bottom
+    ====================================== -->
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="footer-bottom__content">
+            <p class="footer-bottom__copyright"> © 2026 <strong>DriveX</strong>. All Rights Reserved. </p>
+            <div class="footer-bottom__links">
+              <a href="#"> Privacy Policy </a>
+              <a href="#"> Terms & Conditions </a>
+            </div>
+            <p class="footer-bottom__credit"> Designed with <i class="bi bi-heart-fill"></i> by DriveX </p>
+          </div>
+        </div>
+      </div>
+      <!-- =====================================
+         Back To Top
+    ====================================== -->
+      <a href="#home" class="footer__back-to-top" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+      </a>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+ <script>
+
+const bodyTypeContainer =
+    document.getElementById(
+        "bodyTypeContainer"
+    );
+
+const brandButtons =
+    document.querySelectorAll(
+        ".car-browser__brand"
+    );
+
+
+// ========================================
+// BRAND DATA
+// ========================================
+
+const brandData = {
+
+    honda: [
+        "Crossover",
+        "SUV",
+        "Sedan",
+        "Wagon",
+        "Coup",
+        "Convertible",
+        "Compact",
+        "Sport Coupe",
+        "Pickup",
+        "Family MPV"
+    ],
+
+    toyota: [
+        "Crossover",
+        "SUV",
+        "Sedan",
+        "Wagon",
+        "Compact",
+        "Pickup",
+        "Family MPV"
+    ],
+
+    mercedes: [
+        "SUV",
+        "Sedan",
+        "Coup",
+        "Wagon",
+        "Convertible",
+        "Sport Coupe"
+    ],
+
+    volkswagen: [
+        "Crossover",
+        "SUV",
+        "Sedan",
+        "Wagon",
+        "Compact",
+        "Family MPV"
+    ],
+
+    hyundai: [
+        "Crossover",
+        "SUV",
+        "Sedan",
+        "Wagon",
+        "Compact",
+        "Family MPV"
+    ],
+
+    ferrari: [
+        "Sport Coupe",
+        "Coup",
+        "Convertible",
+        "Sedan"
+    ]
+
+};
+
+
+// ========================================
+// IMAGE
+// ========================================
+
+function getBodyTypeImage(type) {
+
+    return "assets/images/crossover-red.svg";
+
+}
+
+
+// ========================================
+// RENDER
+// ========================================
+
+function renderBodyTypes(brand) {
+
+    bodyTypeContainer.innerHTML = "";
+
+    const types = brandData[brand];
+
+
+    types.forEach((type, index) => {
+
+        const card =
+            document.createElement("article");
+
+
+        card.className =
+            "body-type-card";
+
+
+        card.style.animationDelay =
+            `${index * 0.05}s`;
+
+
+        card.innerHTML = `
+
+            <img
+                src="${getBodyTypeImage(type)}"
+                alt="${type}"
+                class="body-type-card__image"
+            >
+
+            <h3 class="body-type-card__title">
+                ${type}
+            </h3>
+
+        `;
+
+
+        bodyTypeContainer.appendChild(card);
+
+    });
+
+}
+
+
+// ========================================
+// BRAND CLICK
+// ========================================
+
+brandButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        function () {
+
+            // Remove active
+            brandButtons.forEach(item => {
+
+                item.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+            // Add active
+            this.classList.add("active");
+
+
+            // Selected brand
+            const brand =
+                this.dataset.brand;
+
+
+            // Render related types
+            renderBodyTypes(brand);
+
+        }
+
+    );
+
+});
+
+
+// ========================================
+// INITIAL
+// ========================================
+
+renderBodyTypes("honda");
+
+
+const carDealsContainer =
+    document.getElementById(
+        "carDealsContainer"
+    );
+
+const carDealTabs =
+    document.querySelectorAll(
+        ".car-deals__tab"
+    );
+
+
+// ========================================
+// CAR DATA
+// ========================================
+
+const carData = {
+
+    latest: [
+
+        {
+            name: "BMW 5 Series",
+            image: "assets/images/car-1.jpg",
+            year: "2026",
+            price: "₹4,500",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Mercedes-Benz",
+            image: "assets/images/car-2.jpg",
+            year: "2026",
+            price: "₹5,200",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Audi A6",
+            image: "assets/images/car-3.jpg",
+            year: "2025",
+            price: "₹4,800",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "BMW X5",
+            image: "assets/images/car-1.jpg",
+            year: "2025",
+            price: "₹6,500",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Mercedes E-Class",
+            image: "assets/images/car-2.jpg",
+            year: "2025",
+            price: "₹5,800",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Audi Q7",
+            image: "assets/images/car-3.jpg",
+            year: "2024",
+            price: "₹6,800",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Ferrari Roma",
+            image: "assets/images/car-1.jpg",
+            year: "2024",
+            price: "₹18,000",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Porsche 911",
+            image: "assets/images/car-2.jpg",
+            year: "2025",
+            price: "₹15,000",
+            listedBy: "DriveX"
+        }
+
+    ],
+
+
+    featured: [
+
+        {
+            name: "BMW M4",
+            image: "assets/images/car-3.jpg",
+            year: "2026",
+            price: "₹8,500",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Mercedes AMG",
+            image: "assets/images/car-1.jpg",
+            year: "2026",
+            price: "₹9,500",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Audi RS5",
+            image: "assets/images/car-2.jpg",
+            year: "2025",
+            price: "₹8,000",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Porsche Cayenne",
+            image: "assets/images/car-3.jpg",
+            year: "2025",
+            price: "₹10,000",
+            listedBy: "DriveX"
+        }
+
+    ],
+
+
+    popular: [
+
+        {
+            name: "Toyota Fortuner",
+            image: "assets/images/car-1.jpg",
+            year: "2026",
+            price: "₹4,000",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Hyundai Creta",
+            image: "assets/images/car-2.jpg",
+            year: "2026",
+            price: "₹2,800",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "BMW X3",
+            image: "assets/images/car-3.jpg",
+            year: "2025",
+            price: "₹5,500",
+            listedBy: "DriveX"
+        },
+
+        {
+            name: "Audi Q5",
+            image: "assets/images/car-4.jpg",
+            year: "2025",
+            price: "₹5,800",
+            listedBy: "DriveX"
+        }
+
+    ]
+      }
+
+      function renderCars(category) {
+
+    carDealsContainer.innerHTML = "";
+
+
+    const cars = carData[category];
+
+
+    cars.forEach((car, index) => {
+
+        const column =
+            document.createElement("div");
+
+
+        column.className =
+            "col-xl-3 col-lg-3 col-md-6";
+
+
+        column.innerHTML = `
+
+            <article class="car-card">
+
+                <div class="car-card__image-wrapper">
+
+                    <img
+                        src="${car.image}"
+                        alt="${car.name}"
+                        class="car-card__image"
+                    >
+
+                    <span class="car-card__year">
+                        ${car.year}
+                    </span>
+
+                    <span class="car-card__price">
+                        ${car.price}
+                    </span>
+
+                </div>
+
+
+                <div class="car-card__content">
+
+                    <h3 class="car-card__title">
+                        ${car.name}
+                    </h3>
+
+
+                    <p class="car-card__listed">
+                        Listed by:
+                        <strong>${car.listedBy}</strong>
+                    </p>
+
+
+                    <div class="car-card__details">
+
+                        <span class="car-card__detail">
+
+                            <i class="bi bi-speedometer2"></i>
+
+                            120cc
+
+                        </span>
+
+
+                        <span class="car-card__detail">
+
+                            <i class="bi bi-gear"></i>
+
+                            Manual
+
+                        </span>
+
+
+                        <span class="car-card__detail">
+
+                            <i class="bi bi-fuel-pump"></i>
+
+                            Petrol
+
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="car-card__button">
+
+                        View Details
+
+                    </button>
+
+                </div>
+
+            </article>
+
+        `;
+
+
+        // Animation delay
+
+        column.style.animationDelay =
+            `${index * 0.08}s`;
+
+
+        carDealsContainer.appendChild(
+            column
+        );
+
+    });
+
+}
+
+
+// ========================================
+// TAB CLICK
+// ========================================
+
+carDealTabs.forEach(tab => {
+
+    tab.addEventListener(
+        "click",
+        function () {
+
+            // Remove active
+            carDealTabs.forEach(item => {
+
+                item.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+            // Add active
+            this.classList.add(
+                "active"
+            );
+
+
+            // Selected category
+            const category =
+                this.dataset.category;
+
+
+            // Render cars
+            renderCars(category);
+
+        }
+
+    );
+
+});
+
+
+// ========================================
+// INITIAL LOAD
+// ========================================
+
+renderCars("latest");
+
+</script>
+ 
+ 
+  </body>
+</html>

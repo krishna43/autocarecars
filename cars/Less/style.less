@@ -1,0 +1,2920 @@
+// =============================
+// Variables
+// =============================
+
+@primary-color: #e63946;
+@dark-color: #111;
+@white-color: #fff;
+@text-color: #555;
+@light-bg: #f5f5f5;
+
+:root {
+  --theme-color1: #d70006;
+  --theme-color2: #24201f;
+  --theme-color3: #24201f;
+  --bg-theme-color1: var(--theme-color1);
+  --bg-theme-color2: var(--theme-color2);
+  --bg-theme-color3: var(--theme-color3);
+  --border-theme-color1: var(--theme-color1);
+  --border-theme-color2: var(--theme-color2);
+  --border-theme-color3: var(--theme-color3);
+  --text-color-bg-theme-color1: #fff;
+  --text-color-bg-theme-color2: #164333;
+  --text-color-bg-theme-color3: #fff;
+  --theme-color-light: #fff;
+}
+
+.navbar {
+  background-color: @dark-color;
+
+  .navbar-brand {
+    // color: @white-color;
+
+    // &:hover {
+    //     color: @primary-color;
+    // }
+    .navbar__logo {
+      width: 150px;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .navbar-nav {
+    .nav-link {
+      color: @white-color !important;
+
+      margin: 0 10px;
+
+      font-weight: 500;
+
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: @primary-color !important;
+      }
+
+      &.active {
+        color: @primary-color !important;
+      }
+    }
+  }
+
+  &__actions {
+    .btn-primary {
+      background-color: @primary-color;
+      border-color: @primary-color;
+
+      &:hover {
+        background-color: darken(@primary-color, 10%);
+        border-color: darken(@primary-color, 10%);
+      }
+    }
+  }
+}
+
+// ========================================
+// HERO SLIDER
+// ========================================
+
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  // Bootstrap carousel
+  .carousel-item {
+    position: relative;
+  }
+
+  // Individual slide
+  &__slide {
+    position: relative;
+
+    height: 700px;
+
+    overflow: hidden;
+  }
+
+  // Hero image
+  &__image {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 0;
+  }
+
+  // Dark overlay
+  &__overlay {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.6) 45%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+
+    z-index: 1;
+  }
+
+  // Container
+  &__container {
+    position: relative;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    z-index: 2;
+  }
+
+  // Text content
+  &__content {
+    max-width: 650px;
+
+    color: @white-color;
+  }
+
+  // Small heading
+  &__subtitle {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    color: @primary-color;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+  }
+
+  // Main heading
+  &__title {
+    margin: 0 0 20px;
+
+    color: @white-color;
+
+    font-size: clamp(45px, 6vw, 75px);
+
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    span {
+      display: block;
+
+      color: @primary-color;
+    }
+  }
+
+  // Description
+  &__description {
+    max-width: 550px;
+
+    margin-bottom: 30px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 17px;
+
+    line-height: 1.7;
+  }
+
+  // Buttons
+  &__actions {
+    display: flex;
+
+    gap: 15px;
+
+    align-items: center;
+  }
+
+  &__button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 28px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+
+    &--primary {
+      background-color: @primary-color;
+
+      color: @white-color;
+
+      border: 1px solid @primary-color;
+
+      &:hover {
+        background-color: darken(@primary-color, 10%);
+
+        color: @white-color;
+
+        transform: translateY(-3px);
+      }
+    }
+
+    &--outline {
+      background: transparent;
+
+      color: @white-color;
+
+      border: 1px solid @white-color;
+
+      &:hover {
+        background-color: @white-color;
+
+        color: @dark-color;
+
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  // Slider arrows
+  &__control {
+    width: 50px;
+
+    height: 50px;
+
+    top: 50%;
+
+    bottom: auto;
+
+    transform: translateY(-50%);
+
+    margin: 0 25px;
+
+    border-radius: 50%;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    opacity: 1;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: @primary-color;
+    }
+  }
+}
+
+// ========================================
+// VEHICLE SEARCH
+// ========================================
+
+.vehicle-search {
+  position: relative;
+
+  z-index: 10;
+
+  // This creates the overlap
+  margin-top: -100px;
+
+  padding-bottom: 80px;
+
+  // =====================================
+  // Search Box
+  // =====================================
+
+  &__box {
+    padding: 40px;
+
+    background-color: @primary-color;
+
+    border-radius: 0;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  }
+
+  // =====================================
+  // Header
+  // =====================================
+
+  &__header {
+    margin-bottom: 30px;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+
+    color: @white-color;
+
+    font-size: 28px;
+
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-size: 15px;
+  }
+
+  // =====================================
+  // Field
+  // =====================================
+
+  &__field {
+    display: flex;
+
+    flex-direction: column;
+
+    height: 100%;
+  }
+
+  // =====================================
+  // Label
+  // =====================================
+
+  &__label {
+    margin-bottom: 10px;
+
+    color: @white-color;
+
+    font-size: 15px;
+
+    font-weight: 600;
+  }
+
+  // =====================================
+  // Select
+  // =====================================
+
+  &__select {
+    height: 56px;
+
+    padding: 0 18px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    color: #555;
+
+    font-size: 16px;
+
+    box-shadow: none;
+
+    &:focus {
+      border-color: transparent;
+
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // =====================================
+  // Input
+  // =====================================
+
+  &__input {
+    height: 56px;
+
+    padding: 0 18px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    &:focus {
+      border-color: transparent;
+
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  // =====================================
+  // Button
+  // =====================================
+
+  &__button {
+    width: 100%;
+
+    height: 56px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background-color: @dark-color;
+
+    color: @white-color;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #000;
+
+      transform: translateY(-3px);
+
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+// ========================================
+// CAR SERVICE
+// ========================================
+
+.car-service {
+  position: relative;
+
+  padding: 90px 0;
+
+  overflow: hidden;
+
+  background-color: #fff;
+
+  // =====================================
+  // Background decoration
+  // =====================================
+
+  &::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -80px;
+
+    width: 100%;
+
+    height: 250px;
+
+    background: linear-gradient(180deg, transparent, rgba(7, 29, 65, 0.04));
+
+    clip-path: polygon(
+      0 60%,
+      15% 45%,
+      30% 55%,
+      45% 35%,
+      60% 50%,
+      75% 30%,
+      100% 45%,
+      100% 100%,
+      0 100%
+    );
+
+    pointer-events: none;
+  }
+
+  // =====================================
+  // Content
+  // =====================================
+
+  &__content {
+    position: relative;
+
+    z-index: 2;
+
+    padding-right: 30px;
+  }
+
+  // =====================================
+  // Main heading
+  // =====================================
+
+  &__title {
+    margin: 0 0 10px;
+
+    color: @dark-color;
+
+    font-size: 38px;
+
+    font-weight: 800;
+
+    line-height: 1.2;
+
+    text-transform: uppercase;
+
+    span {
+      color: @primary-color;
+    }
+  }
+
+  // =====================================
+  // Subtitle
+  // =====================================
+
+  &__subtitle {
+    margin: 0 0 25px;
+
+    color: @dark-color;
+
+    font-size: 21px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+  }
+
+  // =====================================
+  // Description
+  // =====================================
+
+  &__description {
+    margin: 0;
+
+    max-width: 680px;
+
+    color: #737b86;
+
+    font-size: 17px;
+
+    line-height: 2;
+  }
+
+  // =====================================
+  // Image wrapper
+  // =====================================
+
+  &__image-wrapper {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+  }
+
+  // =====================================
+  // Car image
+  // =====================================
+
+  &__image {
+    width: 100%;
+
+    max-width: 650px;
+
+    height: auto;
+
+    display: block;
+
+    object-fit: contain;
+
+    transition: transform 0.6s ease;
+
+    &:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+  }
+}
+
+// ========================================
+// CAR SERVICE RESPONSIVE
+// ========================================
+
+@media (max-width: 991px) {
+  .car-service {
+    padding: 70px 0;
+
+    &__content {
+      padding-right: 0;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__subtitle {
+      font-size: 19px;
+    }
+
+    &__description {
+      font-size: 16px;
+
+      line-height: 1.8;
+    }
+
+    &__image-wrapper {
+      margin-top: 40px;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .car-service {
+    padding: 55px 0;
+
+    &__title {
+      font-size: 29px;
+    }
+
+    &__subtitle {
+      font-size: 18px;
+
+      margin-bottom: 20px;
+    }
+
+    &__description {
+      font-size: 15px;
+
+      line-height: 1.8;
+    }
+
+    &__image {
+      max-width: 100%;
+    }
+  }
+}
+
+// ========================================
+// FEATURES SECTION
+// ========================================
+
+.features {
+  position: relative;
+
+  padding: 80px 0;
+
+  overflow: hidden;
+
+  background-color: #f5f7f8;
+
+  // =====================================
+  // Background decoration
+  // =====================================
+
+  &::before {
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    left: -100px;
+
+    width: 400px;
+    height: 300px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+
+    position: absolute;
+
+    right: -150px;
+    bottom: -120px;
+
+    width: 500px;
+    height: 300px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    border-radius: 50%;
+
+    transform: rotate(-20deg);
+
+    pointer-events: none;
+  }
+
+  // =====================================
+  // Bootstrap row
+  // =====================================
+
+  .row {
+    position: relative;
+
+    z-index: 2;
+  }
+
+  // =====================================
+  // Feature Card
+  // =====================================
+
+  .feature-card {
+    position: relative;
+
+    height: 100%;
+
+    min-height: 265px;
+
+    padding: 30px 25px;
+
+    background-color: @white-color;
+
+    border: 1px solid transparent;
+
+    overflow: hidden;
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease,
+      border-color 0.4s ease;
+
+    // ---------------------------------
+    // Top red line
+    // ---------------------------------
+
+    &::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+      left: 0;
+
+      width: 0;
+
+      height: 3px;
+
+      background-color: @primary-color;
+
+      transition: width 0.4s ease;
+    }
+
+    // ---------------------------------
+    // Hover
+    // ---------------------------------
+
+    &:hover {
+      transform: translateY(-10px);
+
+      border-color: rgba(230, 57, 70, 0.15);
+
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+
+      &::before {
+        width: 100%;
+      }
+
+      .feature-card__icon {
+        background-color: @primary-color;
+
+        color: @white-color;
+
+        transform: translateY(-5px) rotate(5deg);
+      }
+
+      .feature-card__title {
+        color: @primary-color;
+      }
+    }
+
+    // =================================
+    // Icon
+    // =================================
+
+    &__icon {
+      width: 60px;
+
+      height: 60px;
+
+      margin-bottom: 25px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      color: @primary-color;
+
+      font-size: 38px;
+
+      transition: all 0.4s ease;
+    }
+
+    // =================================
+    // Content
+    // =================================
+
+    &__content {
+      position: relative;
+    }
+
+    // =================================
+    // Title
+    // =================================
+
+    &__title {
+      margin: 0 0 15px;
+
+      color: @dark-color;
+
+      font-size: 19px;
+
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+      transition: color 0.3s ease;
+    }
+
+    // =================================
+    // Description
+    // =================================
+
+    &__description {
+      margin: 0;
+
+      color: #555;
+
+      font-size: 16px;
+
+      line-height: 1.65;
+    }
+  }
+}
+
+// ========================================
+// FOOTER
+// ========================================
+
+.footer {
+  position: relative;
+
+  background-color: #111820;
+
+  color: #aeb6c0;
+
+  // =====================================
+  // NEWSLETTER
+  // =====================================
+
+  &-newsletter {
+    position: relative;
+
+    padding: 32px 0;
+
+    background-color: @primary-color;
+
+    overflow: hidden;
+
+    // Decorative diagonal shape
+
+    &::after {
+      content: "";
+
+      position: absolute;
+
+      top: -80px;
+
+      right: 30%;
+
+      width: 120px;
+
+      height: 250px;
+
+      background: repeating-linear-gradient(
+        120deg,
+        transparent 0,
+        transparent 18px,
+        rgba(17, 24, 32, 0.7) 18px,
+        rgba(17, 24, 32, 0.7) 23px
+      );
+
+      transform: rotate(8deg);
+
+      opacity: 0.7;
+    }
+
+    // Content
+
+    &__content {
+      position: relative;
+
+      z-index: 2;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 20px;
+    }
+
+    // Icon
+
+    &__icon {
+      width: 70px;
+
+      height: 70px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      border: 3px solid @white-color;
+
+      color: @white-color;
+
+      font-size: 38px;
+    }
+
+    // Small text
+
+    &__small {
+      display: block;
+
+      color: @white-color;
+
+      font-size: 16px;
+
+      font-weight: 500;
+
+      text-transform: uppercase;
+    }
+
+    // Heading
+
+    &__title {
+      margin: 0;
+
+      color: @white-color;
+
+      font-size: 28px;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+    }
+
+    // Form
+
+    &__form {
+      position: relative;
+
+      z-index: 2;
+
+      display: flex;
+
+      gap: 10px;
+    }
+
+    // Input
+
+    &__input {
+      flex: 1;
+
+      height: 54px;
+
+      padding: 0 18px;
+
+      border: none;
+
+      outline: none;
+
+      background-color: @white-color;
+
+      color: @dark-color;
+
+      font-size: 15px;
+
+      &::placeholder {
+        color: #6c757d;
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+      }
+    }
+
+    // Button
+
+    &__button {
+      height: 54px;
+
+      padding: 0 22px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 18px;
+
+      border: none;
+
+      background-color: #272b3e;
+
+      color: @white-color;
+
+      font-size: 16px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+
+      i {
+        font-size: 20px;
+
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        background-color: #1c1f2d;
+
+        i {
+          transform: translateX(5px);
+        }
+      }
+    }
+  }
+
+  // =====================================
+  // MAIN FOOTER
+  // =====================================
+
+  &-main {
+    padding: 70px 0 60px;
+
+    background-color: #151c22;
+  }
+
+  // =====================================
+  // COLUMN
+  // =====================================
+
+  &__column {
+    height: 100%;
+  }
+
+  // =====================================
+  // LOGO
+  // =====================================
+
+  &__logo {
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: @white-color;
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    text-decoration: none;
+
+    span {
+      color: @primary-color;
+    }
+
+    &:hover {
+      color: @white-color;
+    }
+  }
+
+  // =====================================
+  // DESCRIPTION
+  // =====================================
+
+  &__description {
+    max-width: 380px;
+
+    margin: 0 0 25px;
+
+    color: #aeb6c0;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+  }
+
+  // =====================================
+  // HEADING
+  // =====================================
+
+  &__heading {
+    position: relative;
+
+    margin: 0 0 30px;
+
+    padding-bottom: 15px;
+
+    color: @white-color;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    // Red underline
+
+    &::after {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+
+      bottom: 0;
+
+      width: 70px;
+
+      height: 3px;
+
+      background-color: @primary-color;
+    }
+
+    &::before {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+
+      bottom: 0;
+
+      width: 10px;
+
+      height: 7px;
+
+      background-color: @white-color;
+
+      z-index: 1;
+    }
+  }
+
+  // =====================================
+  // LINKS
+  // =====================================
+
+  &__links {
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+    li {
+      margin-bottom: 14px;
+    }
+
+    a {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      color: #aeb6c0;
+
+      font-size: 15px;
+
+      text-decoration: none;
+
+      transition: all 0.3s ease;
+
+      i {
+        color: @primary-color;
+
+        font-size: 11px;
+
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        color: @primary-color;
+
+        transform: translateX(5px);
+
+        i {
+          transform: translateX(3px);
+        }
+      }
+    }
+  }
+
+  // =====================================
+  // SOCIAL
+  // =====================================
+
+  &__social {
+    display: flex;
+
+    gap: 10px;
+  }
+
+  &__social-link {
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #39424b;
+
+    border-radius: 50%;
+
+    color: @white-color;
+
+    font-size: 15px;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: @primary-color;
+
+      border-color: @primary-color;
+
+      color: @white-color;
+
+      transform: translateY(-4px);
+    }
+  }
+
+  // =====================================
+  // CONTACT
+  // =====================================
+
+  &__contact {
+    display: flex;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__contact-icon {
+    flex: 0 0 35px;
+
+    color: @primary-color;
+
+    font-size: 23px;
+
+    text-align: center;
+  }
+
+  &__contact strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: @white-color;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+  }
+
+  &__contact p {
+    margin: 0;
+
+    color: #aeb6c0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+  // =====================================
+  // FOOTER BOTTOM
+  // =====================================
+
+  &-bottom {
+    position: relative;
+
+    padding: 22px 0;
+
+    background-color: #10161b;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+    // Red striped separator
+
+    &::before {
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 7px;
+
+      background: repeating-linear-gradient(
+        110deg,
+        @primary-color 0,
+        @primary-color 14px,
+        transparent 14px,
+        transparent 28px
+      );
+    }
+
+    &__content {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding-top: 10px;
+    }
+
+    p {
+      margin: 0;
+
+      font-size: 14px;
+    }
+
+    &__copyright {
+      color: #8f99a3;
+    }
+
+    &__credit {
+      color: #8f99a3;
+
+      i {
+        color: @primary-color;
+
+        margin: 0 3px;
+      }
+    }
+
+    &__links {
+      display: flex;
+
+      gap: 20px;
+
+      a {
+        color: #8f99a3;
+
+        font-size: 14px;
+
+        text-decoration: none;
+
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: @primary-color;
+        }
+      }
+    }
+  }
+
+  // =====================================
+  // BACK TO TOP
+  // =====================================
+
+  &__back-to-top {
+    position: absolute;
+
+    right: 25px;
+
+    bottom: 20px;
+
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background-color: #272d35;
+
+    color: @primary-color;
+
+    font-size: 22px;
+
+    text-decoration: none;
+
+    transform: rotate(45deg);
+
+    transition: all 0.3s ease;
+
+    z-index: 5;
+
+    i {
+      transform: rotate(-45deg);
+    }
+
+    &:hover {
+      background-color: @primary-color;
+
+      color: @white-color;
+
+      transform: rotate(45deg) translateY(-5px);
+    }
+  }
+}
+// ========================================
+// CAR DEALS
+// ========================================
+
+.car-deals {
+
+    padding: 80px 0;
+
+    background-color: #f8f9fa;
+
+
+    // =====================================
+    // HEADER
+    // =====================================
+
+    &__header {
+
+        position: relative;
+
+        margin-bottom: 35px;
+
+        text-align: center;
+
+    }
+
+
+    // =====================================
+    // Subtitle
+    // =====================================
+
+    &__subtitle {
+
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: @primary-color;
+
+        font-size: 18px;
+
+        font-weight: 500;
+
+    }
+
+
+    // =====================================
+    // Main Title
+    // =====================================
+
+    &__title {
+
+        margin: 0;
+
+        color: #0b1945;
+
+        font-size: clamp(
+            32px,
+            4vw,
+            44px
+        );
+
+        font-weight: 800;
+
+        line-height: 1.2;
+
+    }
+
+
+    // =====================================
+    // Tabs
+    // =====================================
+
+    &__tabs {
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 15px;
+
+        margin-top: 25px;
+
+    }
+
+
+    &__tab {
+
+        min-width: 105px;
+
+        height: 42px;
+
+        padding: 0 18px;
+
+        border: 1px solid #e5e5e5;
+
+        border-radius: 3px;
+
+        background-color: @white-color;
+
+        color: #333;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        transition:
+            all 0.3s ease;
+
+
+        &:hover {
+
+            color: @primary-color;
+
+            border-color:
+                @primary-color;
+
+        }
+
+
+        &.active {
+
+            background-color: @dark-color;
+
+            border-color:
+                @dark-color;
+
+            color: @white-color;
+
+            box-shadow:
+                0 8px 20px
+                rgba(0, 0, 0, 0.15);
+
+        }
+
+    }
+
+
+    // =====================================
+    // CAR CARD
+    // =====================================
+
+    .car-card {
+
+        height: 100%;
+
+        overflow: hidden;
+
+        background-color:
+            @white-color;
+
+        border: 1px solid #eeeeee;
+
+        border-radius: 3px;
+
+        transition:
+            transform 0.4s ease,
+            box-shadow 0.4s ease;
+
+
+        &:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(0, 0, 0, 0.12);
+
+
+            .car-card__image {
+
+                transform:
+                    scale(1.06);
+
+            }
+
+
+            .car-card__title {
+
+                color:
+                    @primary-color;
+
+            }
+
+        }
+
+
+        // =================================
+        // Image
+        // =================================
+
+        &__image-wrapper {
+
+            position: relative;
+
+            height: 180px;
+
+            overflow: hidden;
+
+            background-color: #eee;
+
+        }
+
+
+        &__image {
+
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+            object-fit: cover;
+
+            transition:
+                transform 0.6s ease;
+
+        }
+
+
+        // =================================
+        // Year
+        // =================================
+
+        &__year {
+
+            position: absolute;
+
+            top: 10px;
+
+            right: 10px;
+
+            padding: 3px 7px;
+
+            background-color:
+                @white-color;
+
+            color: #555;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+        }
+
+
+        // =================================
+        // Price
+        // =================================
+
+        &__price {
+
+            position: absolute;
+
+            right: 0;
+
+            bottom: 0;
+
+            padding: 7px 12px;
+
+            background-color:
+                @primary-color;
+
+            color: @white-color;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        // =================================
+        // Content
+        // =================================
+
+        &__content {
+
+            padding: 15px;
+
+        }
+
+
+        // =================================
+        // Title
+        // =================================
+
+        &__title {
+
+            margin: 0 0 6px;
+
+            color: #071c4d;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            transition:
+                color 0.3s ease;
+
+        }
+
+
+        // =================================
+        // Listed By
+        // =================================
+
+        &__listed {
+
+            margin: 0 0 14px;
+
+            color: #777;
+
+            font-size: 11px;
+
+
+            strong {
+
+                color: #222;
+
+            }
+
+        }
+
+
+        // =================================
+        // Details
+        // =================================
+
+        &__details {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 5px;
+
+            padding: 10px 0;
+
+            border-top:
+                1px solid #eeeeee;
+
+            border-bottom:
+                1px solid #eeeeee;
+
+        }
+
+
+        &__detail {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            color: #555;
+
+            font-size: 14px;
+
+
+            i {
+
+                color:
+                    @primary-color;
+
+                font-size: 11px;
+
+            }
+
+        }
+
+
+        // =================================
+        // Button
+        // =================================
+
+        &__button {
+
+            width: 100%;
+
+            height: 34px;
+
+            margin-top: 12px;
+
+            border: 1px solid #e4e4e4;
+
+            border-radius: 2px;
+
+            background-color:
+                @white-color;
+
+            color: #222;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                all 0.3s ease;
+
+
+            &:hover {
+
+                background-color:
+                    @primary-color;
+
+                border-color:
+                    @primary-color;
+
+                color:
+                    @white-color;
+
+            }
+
+        }
+
+    }
+
+}
+
+// ========================================
+// CAR DEALS RESPONSIVE
+// ========================================
+
+@media (max-width: 991px) {
+
+    .car-deals {
+
+        padding: 70px 0;
+
+
+        .car-card {
+
+            &__image-wrapper {
+
+                height: 200px;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .car-deals {
+
+        padding: 60px 0;
+
+
+        &__tabs {
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        &__tab {
+
+            min-width: 95px;
+
+            height: 40px;
+
+            padding: 0 12px;
+
+        }
+
+
+        .car-card {
+
+            max-width: 500px;
+
+            margin: 0 auto;
+
+
+            &__image-wrapper {
+
+                height: 220px;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+@media (max-width: 575px) {
+
+    .car-deals {
+
+        &__subtitle {
+
+            font-size: 16px;
+
+        }
+
+
+        &__title {
+
+            font-size: 29px;
+
+        }
+
+
+        &__tabs {
+
+            margin-top: 20px;
+
+        }
+
+
+        &__tab {
+
+            min-width: 90px;
+
+            font-size: 12px;
+
+        }
+
+
+        .car-card {
+
+            &__image-wrapper {
+
+                height: 210px;
+
+            }
+
+        }
+
+    }
+
+}
+// ========================================
+// CAR BROWSER
+// ========================================
+
+.car-browser {
+
+    padding: 45px 42px 80px;
+
+    background-color: #f7f7f7;
+
+    overflow: hidden;
+
+
+    // =====================================
+    // HEADER
+    // =====================================
+
+    &__header {
+
+        margin-bottom: 28px;
+
+        text-align: center;
+
+    }
+
+
+    &__subtitle {
+
+        position: relative;
+
+        display: inline-block;
+
+        margin-bottom: 10px;
+
+        color: @primary-color;
+
+        font-size: 26px;
+
+        font-weight: 500;
+
+
+        // &::after {
+
+        //     content: "";
+
+        //     position: absolute;
+
+        //     left: 50%;
+
+        //     bottom: -10px;
+
+        //     width: 110px;
+
+        //     height: 3px;
+
+        //     background-color: rgba(
+        //         230,
+        //         57,
+        //         70,
+        //         0.20
+        //     );
+
+        //     border-radius: 50%;
+
+        //     transform:
+        //         translateX(-50%)
+        //         rotate(-5deg);
+
+        // }
+
+    }
+
+
+    &__title {
+
+        margin: 0;
+
+        color: #0c1948;
+
+        font-size: 52px;
+
+        font-weight: 800;
+
+        line-height: 1.2;
+
+    }
+
+
+    // =====================================
+    // BRAND TABS
+    // =====================================
+
+    &__brands {
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        gap: 20px;
+
+        margin-bottom: 24px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    &__brand {
+
+        min-width: 145px;
+
+        height: 60px;
+
+        padding: 0 16px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 7px;
+
+        border: 0;
+
+        border-radius: 4px;
+
+        background-color: @white-color;
+
+        color: #111;
+
+        font-size: 18px;
+
+        font-weight: 500;
+
+        cursor: pointer;
+
+        transition:
+            transform 0.3s ease,
+            background-color 0.3s ease,
+            color 0.3s ease,
+            box-shadow 0.3s ease;
+
+
+        &:hover {
+
+            color: @primary-color;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        &.active {
+
+            background-color: @primary-color;
+
+            color: @white-color;
+
+            box-shadow:
+                0 12px 30px
+                rgba(230, 57, 70, 0.25);
+
+
+            .car-browser__brand-logo {
+
+                color: @white-color;
+
+            }
+
+        }
+
+    }
+
+
+    &__brand-logo {
+
+        color: @primary-color;
+
+        font-size: 24px;
+
+        font-weight: 700;
+
+        transition:
+            color 0.3s ease;
+
+    }
+
+
+    // =====================================
+    // BODY TYPE GRID
+    // =====================================
+
+    &__grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(5, 1fr);
+
+        gap: 30px;
+
+    }
+
+
+    // =====================================
+    // BODY TYPE CARD
+    // =====================================
+
+    .body-type-card {
+
+        height: 172px;
+
+        padding: 20px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background-color: @white-color;
+
+        border-radius: 5px;
+
+        cursor: pointer;
+
+        transition:
+            transform 0.35s ease,
+            box-shadow 0.35s ease;
+
+
+        &:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 18px 35px
+                rgba(0, 0, 0, 0.10);
+
+
+            .body-type-card__image {
+
+                transform:
+                    scale(1.08);
+
+            }
+
+
+            .body-type-card__title {
+
+                color: @primary-color;
+
+            }
+
+        }
+
+
+        &__image {
+
+            width: 100px;
+
+            height: 80px;
+
+            object-fit: contain;
+
+            margin-bottom: 10px;
+
+            transition:
+                transform 0.4s ease;
+
+        }
+
+
+        &__title {
+
+            margin: 0;
+
+            color: #062257;
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            text-align: center;
+
+            transition:
+                color 0.3s ease;
+
+        }
+
+    }
+
+}
+// ========================================
+// CAR BROWSER RESPONSIVE
+// ========================================
+
+@media (max-width: 1199px) {
+
+    .car-browser {
+
+        padding-left: 30px;
+
+        padding-right: 30px;
+
+
+        &__grid {
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+        }
+
+        &__brands {
+
+            gap: 12px;
+
+        }
+
+    }
+
+}
+
+
+@media (max-width: 991px) {
+
+    .car-browser {
+
+        &__title {
+
+            font-size: 42px;
+
+        }
+
+
+        &__grid {
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        &__brand {
+
+            min-width: 135px;
+
+        }
+
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .car-browser {
+
+        padding: 55px 20px;
+
+
+        &__subtitle {
+
+            font-size: 21px;
+
+        }
+
+
+        &__title {
+
+            font-size: 34px;
+
+        }
+
+
+        &__grid {
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+        }
+
+
+        &__brand {
+
+            min-width: 120px;
+
+            height: 52px;
+
+            font-size: 15px;
+
+        }
+
+
+        &__brand-logo {
+
+            font-size: 20px;
+
+        }
+
+
+        .body-type-card {
+
+            height: 160px;
+
+
+            &__image {
+
+                width: 135px;
+
+                height: 70px;
+
+            }
+
+
+            &__title {
+
+                font-size: 17px;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+@media (max-width: 575px) {
+
+    .car-browser {
+
+        padding-left: 15px;
+
+        padding-right: 15px;
+
+
+        &__title {
+
+            font-size: 29px;
+
+        }
+
+
+        &__brands {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+        }
+
+
+        &__brand {
+
+            width: 100%;
+
+            min-width: 0;
+
+        }
+
+
+        &__grid {
+
+            grid-template-columns:
+                1fr;
+
+        }
+
+
+        .body-type-card {
+
+            height: 180px;
+
+        }
+
+    }
+
+}
+// ========================================
+// SERVICES SECTION
+// ========================================
+
+.services {
+  position: relative;
+
+  padding: 90px 0;
+
+  overflow: hidden;
+
+  background-color: #151515;
+
+  // =====================================
+  // Background
+  // =====================================
+
+  &__background {
+    position: absolute;
+
+    inset: 0;
+
+    background-image: url("../assets/images/services-bg.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    opacity: 0.18;
+
+    z-index: 0;
+
+    &::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background: rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  // =====================================
+  // Container
+  // =====================================
+
+  &__container {
+    position: relative;
+
+    z-index: 2;
+  }
+
+  // =====================================
+  // Header
+  // =====================================
+
+  &__header {
+    max-width: 700px;
+
+    margin: 0 auto 40px;
+
+    text-align: center;
+  }
+
+  // =====================================
+  // Title
+  // =====================================
+
+  &__title {
+    margin: 0;
+
+    color: @white-color;
+
+    font-size: clamp(35px, 4vw, 52px);
+
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    span {
+      display: block;
+    }
+  }
+
+  // =====================================
+  // Carousel
+  // =====================================
+
+  .carousel-inner {
+    overflow: visible;
+  }
+
+  .carousel-item {
+    padding: 0 20px;
+  }
+
+  // =====================================
+  // Card
+  // =====================================
+
+  .service-card {
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: @white-color;
+
+    border-radius: 5px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    &:hover {
+      transform: translateY(-10px);
+
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+
+      .service-card__image {
+        transform: scale(1.08);
+      }
+
+      .service-card__link {
+        color: @primary-color;
+
+        i {
+          transform: translateX(5px);
+        }
+      }
+    }
+
+    // =================================
+    // Image
+    // =================================
+
+    &__image-wrapper {
+      position: relative;
+
+      height: 260px;
+
+      overflow: hidden;
+    }
+
+    &__image {
+      width: 100%;
+
+      height: 100%;
+
+      display: block;
+
+      object-fit: cover;
+
+      transition: transform 0.6s ease;
+    }
+
+    // =================================
+    // Content
+    // =================================
+
+    &__content {
+      padding: 25px 28px 30px;
+    }
+
+    // =================================
+    // Title
+    // =================================
+
+    &__title {
+      margin: 0 0 15px;
+
+      color: @dark-color;
+
+      font-size: 21px;
+
+      font-weight: 700;
+    }
+
+    // =================================
+    // Description
+    // =================================
+
+    &__description {
+      min-height: 75px;
+
+      margin: 0 0 15px;
+
+      color: #59616b;
+
+      font-size: 15px;
+
+      line-height: 1.8;
+    }
+
+    // =================================
+    // Link
+    // =================================
+
+    &__link {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      color: @primary-color;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+      text-decoration: none;
+
+      transition: color 0.3s ease;
+
+      i {
+        transition: transform 0.3s ease;
+      }
+    }
+  }
+
+  // =====================================
+  // Carousel Controls
+  // =====================================
+
+  &__control {
+    position: absolute;
+
+    top: 50%;
+
+    width: 55px;
+
+    height: 55px;
+
+    margin-top: -27px;
+
+    opacity: 1;
+
+    transform: none;
+  }
+
+  &__control--prev {
+    left: -75px;
+  }
+
+  &__control--next {
+    right: -75px;
+  }
+
+  // =====================================
+  // Arrow
+  // =====================================
+
+  &__arrow {
+    width: 55px;
+
+    height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.18);
+
+    color: @white-color;
+
+    font-size: 20px;
+
+    backdrop-filter: blur(5px);
+
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: @primary-color;
+
+      transform: scale(1.08);
+    }
+  }
+}
+
+// ========================================
+// FOOTER RESPONSIVE
+// ========================================
+
+@media (max-width: 991px) {
+  .footer {
+    &-newsletter {
+      &::after {
+        display: none;
+      }
+
+      &__content {
+        justify-content: center;
+      }
+    }
+
+    &-main {
+      padding: 60px 0 40px;
+    }
+
+    &-bottom {
+      &__content {
+        flex-direction: column;
+
+        text-align: center;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    &-newsletter {
+      padding: 30px 0;
+
+      &__content {
+        justify-content: flex-start;
+      }
+
+      &__icon {
+        width: 55px;
+
+        height: 55px;
+
+        font-size: 28px;
+      }
+
+      &__title {
+        font-size: 23px;
+      }
+
+      &__small {
+        font-size: 13px;
+      }
+
+      &__form {
+        flex-direction: column;
+      }
+
+      &__input,
+      &__button {
+        width: 100%;
+      }
+    }
+
+    &-main {
+      padding: 50px 0 30px;
+    }
+
+    &__logo {
+      font-size: 36px;
+    }
+
+    &__heading {
+      margin-bottom: 22px;
+    }
+
+    &-bottom {
+      &__links {
+        flex-wrap: wrap;
+
+        justify-content: center;
+      }
+    }
+
+    &__back-to-top {
+      position: fixed;
+
+      right: 15px;
+
+      bottom: 15px;
+
+      width: 48px;
+
+      height: 48px;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .footer {
+    &-newsletter {
+      &__content {
+        gap: 12px;
+      }
+
+      &__title {
+        font-size: 21px;
+      }
+    }
+
+    &__description {
+      max-width: none;
+    }
+
+    &__social {
+      margin-top: 20px;
+    }
+
+    &-bottom {
+      &__links {
+        gap: 10px 15px;
+      }
+    }
+  }
+}
+html {
+    scroll-behavior: smooth;
+}
+
+[id] {
+    scroll-margin-top: 20px;
+}
+
